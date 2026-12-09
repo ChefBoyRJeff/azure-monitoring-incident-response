@@ -1,0 +1,33 @@
+# Read-only check of what is still deployed for this project, 12-09-2026, before the docs were restructured. Run with a
+# scratch script (not in this repository). Nothing was changed; the log query is free. Unedited output; GUIDs masked
+# (the workbook's resource name is a GUID). The other alert rules listed belong to my Larkspur projects, not this one.
+# Result: workspace, action group and workbook still deployed at $0; the subscription diagnostic setting still sends
+# all 8 Activity log categories; 8,773 AzureActivity rows in 30 days, 0 billable; no Traffic Analytics leftovers.
+
+=== P2 read-only check, 12-09-2026 11:15:23 AM EST ===
+repo 49c6328 on main; subscription: AZ104_PracticeSubscription
+
+--- 1. Resources in rg-monitoring-lab ---
+  microsoft.insights/actiongroups: ag-lab-ops
+  microsoft.insights/workbooks: <guid>
+  Microsoft.OperationalInsights/workspaces: law-monitoring-lab
+  total: 3
+
+--- 2. Workspace ---
+  law-monitoring-lab: SKU PerGB2018, retention 30 days, daily cap 0.1 GB, state Succeeded
+
+--- 3. Subscription diagnostic settings ---
+  diag-activitylog-to-law: to workspace law-monitoring-lab; 8 categories enabled
+
+--- 4. Activity log data in the workspace (last 30 days) ---
+  Rows 8773; Billable 0; Newest 2026-12-09 16:04 UTC; Oldest 2026-11-10 18:12 UTC
+
+--- 5. Alert rules and action group ---
+  Activity log alerts in the subscription: 1 (alert-lark-data-resource-health in rg-lark-data)
+  Metric alerts in the subscription: 2 (alert-lark-sql-free-amount in rg-lark-data, alert-lark-ops-job-failed in rg-lark-ops)
+  ag-lab-ops: enabled True, e-mail receivers 1 (addresses not shown)
+
+--- 6. Traffic Analytics leftovers (NWTA-*) anywhere ---
+  0 found
+
+DONE p2-check
