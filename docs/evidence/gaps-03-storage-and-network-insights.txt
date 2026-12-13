@@ -1,0 +1,36 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session tests, 12-11-2026 11:37:12 AM EST ===
+--- E. Storage account metrics (what Storage insights charts) (11:46:11 AM) ---
+  Transactions: 15:46Z=0
+  Availability: 
+  UsedCapacity: 
+
+=== AZ-104 gap session teardown, 12-12-2026 10:21:35 AM EST ===
+--- 0b. Network topology (Network Watcher, the data behind the Network insights topology view) (10:21:40 AM) ---
+  rg-az104-gaps: 16 resources
+    Allow-8080-Clients-To-Web
+    Allow-HTTPS-In
+    Deny-8080-Others-To-Web
+    Deny-SSH-In
+    nic-vm-ops -> Associated vm-ops, Associated nsg-gaps-ops, Associated snet-ops, Associated pip-vm-ops
+    nic-vm-web -> Associated vm-web, Associated snet-app
+    nsg-arm-gaps -> Contains Allow-HTTPS-In, Contains Deny-SSH-In
+    nsg-gaps-app -> Associated snet-app, Contains Allow-8080-Clients-To-Web, Contains Deny-8080-Others-To-Web
+    nsg-gaps-ops
+    pip-vm-ops -> Associated nic-vm-ops
+    snet-app -> Associated nsg-gaps-app
+    snet-ops
+    vm-ops -> Contains nic-vm-ops
+    vm-web -> Contains nic-vm-web
+    vnet-gaps-app -> Contains snet-app
+    vnet-gaps-ops -> Contains snet-ops
+  rg-az104-gaps-moved: 2 resources
+    nic-vm-client -> Associated vm-client, Associated snet-app
+    vm-client -> Contains nic-vm-client
+
+--- 0c. Storage account metrics (what Storage insights charts) (10:21:46 AM) ---
+  Transactions (total per 6 h, last day): 12-11 15:21Z=39, 12-11 21:21Z=0, 12-12 03:21Z=0, 12-12 09:21Z=0
+  Availability (average per 6 h, last day): 12-11 15:21Z=100
+  SuccessE2ELatency (average per 6 h, last day): 12-11 15:21Z=22.15
+  UsedCapacity (average per 6 h, last day): 12-11 15:21Z=10246.67, 12-11 21:21Z=29534, 12-12 03:21Z=29534, 12-12 09:21Z=29534

@@ -61,6 +61,11 @@ Packet capture then failed on the spoke VM only. The same capture on the hub VM 
 
 Details: [docs/labs/network-watcher.md](docs/labs/network-watcher.md).
 
+## Alert processing rules and insights (AZ-104 gap session)
+Two identical alert rules fired on one VM restart; an alert processing rule with a maintenance window suppressed one, and exactly one email arrived. The suppressed alert still existed, marked `isSuppressed`. A second rule added an action group to Azure Backup's built-in alerts. I also set up VM insights with the Azure Monitor Agent and a data collection rule (6,142 InsightsMetrics rows in about 2.5 hours, most of them disk counters), and read the data behind Storage insights and the Network insights topology.
+
+Details: [docs/labs/alert-processing-and-insights.md](docs/labs/alert-processing-and-insights.md).
+
 ## Cost
 The `AzureActivity` table, Activity log alerts, platform metrics, the action group's e-mails and the workbook are free, and the workspace has a 0.1 GB daily cap as a guardrail. The only ongoing charge was the metric alert, about $0.10 a month, until I deleted it on 11-01. The test VMs ran under 30 minutes in total for the milestone tests and were deallocated after each one. Lab 4 cost about $0.25 (estimate). Today the project costs $0.
 
@@ -78,11 +83,12 @@ Deploy, check and teardown steps: [docs/runbooks/deploy-and-teardown.md](docs/ru
 | `infra/modules/monitoring.bicep` | Workspace, action group, Activity log alerts (one loop), metric alert, workbook |
 | `infra/workbooks/` | The workbook's content, with a `{subscriptionId}` token |
 | `infra/lab4/netwatch.bicep` | Lab 4: flow log, Traffic Analytics, connection monitor and its alert (what-if only) |
+| `infra/az104-gaps/monitor.bicep` | AZ-104 gap session: VM insights data collection rule, two restart alerts and two alert processing rules |
 | `infra/main.example.bicepparam` | Parameter template; copy it to `main.local.bicepparam` (gitignored) for your e-mail |
 | `scripts/` | `Test-LabStatus.ps1` (read-only status and the workbook's KQL), the CPU load and SSH test scripts run through Run Command |
 | `docs/results.md`, `docs/troubleshooting.md` | Results with screenshots; every problem and its fix |
 | `docs/rca/` | Root-cause reports RCA-001 to RCA-003 |
-| `docs/labs/` | Lab 4: Network Watcher |
+| `docs/labs/` | Lab 4: Network Watcher; the AZ-104 gap session's alert processing rules and insights |
 | `docs/runbooks/` | Deploying, checking and tearing down |
 | `docs/evidence/`, `docs/screenshots/` | Unedited command output and checked screenshots |
 | `docs/plan.md`, `docs/interview-guide.md` | The original plan; how I talk about this project |

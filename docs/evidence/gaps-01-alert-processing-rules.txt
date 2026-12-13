@@ -1,0 +1,44 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session build, 12-11-2026 10:29:18 AM EST ===
+--- 4. VM insights, alert rules, alert processing rules (monitor.bicep), Azure Monitor Agent (10:33:58 AM) ---
+  what-if: status Succeeded; Create 6, Ignore 18
+    Create: Microsoft.AlertsManagement/actionRules/apr-gaps-backup-to-email
+    Create: Microsoft.AlertsManagement/actionRules/apr-gaps-maintenance
+    Ignore: Microsoft.Compute/disks/osdisk-vm-client
+    Ignore: Microsoft.Compute/disks/osdisk-vm-ops
+    Ignore: Microsoft.Compute/disks/osdisk-vm-web
+    Ignore: Microsoft.Compute/virtualMachines/vm-client
+    Ignore: Microsoft.Compute/virtualMachines/vm-ops
+    Create: Microsoft.Insights/dataCollectionRuleAssociations/dcra-vm-ops-vminsights
+    Ignore: Microsoft.Compute/virtualMachines/vm-web
+    Create: Microsoft.Insights/activityLogAlerts/alert-gaps-vm-restart
+    Create: Microsoft.Insights/activityLogAlerts/alert-gaps-vm-restart-control
+    Create: Microsoft.Insights/dataCollectionRules/dcr-vminsights-gaps
+    Ignore: Microsoft.Network/applicationSecurityGroups/asg-clients
+    Ignore: Microsoft.Network/applicationSecurityGroups/asg-web
+    Ignore: Microsoft.Network/networkInterfaces/nic-vm-client
+    Ignore: Microsoft.Network/networkInterfaces/nic-vm-ops
+    Ignore: Microsoft.Network/networkInterfaces/nic-vm-web
+    Ignore: Microsoft.Network/networkSecurityGroups/nsg-gaps-app
+    Ignore: Microsoft.Network/networkSecurityGroups/nsg-gaps-ops
+    Ignore: Microsoft.Network/publicIPAddresses/pip-vm-ops
+    Ignore: Microsoft.Network/virtualNetworks/vnet-gaps-app
+    Ignore: Microsoft.Network/virtualNetworks/vnet-gaps-ops
+    Ignore: Microsoft.RecoveryServices/vaults/rsv-gaps
+    Ignore: Microsoft.Storage/storageAccounts/stgapsoccckothgymqw
+  deploy gaps-monitor: Succeeded
+  maintenance window (Eastern): 2026-12-11T10:23:58 to 2026-12-11T14:33:58. Microsoft Learn: a new rule can take up to 30 minutes to take effect.
+  Azure Monitor Agent on vm-ops: Succeeded, version 1.46, auto-upgrade True
+
+=== AZ-104 gap session tests, 12-11-2026 11:37:12 AM EST ===
+--- C. Alert processing rule: maintenance window (11:44:51 AM) ---
+  apr-gaps-maintenance: enabled True; window 12/11/2026 10:23:58 to 12/11/2026 14:33:58 Eastern Standard Time; created 70 min ago
+  restarted vm-ops at 16:44:53 UTC; waiting for the two restart alerts (up to 15 min)
+  section failed: az rest --method get failed: { |   "value": []
+
+=== AZ-104 gap session tests, rerun of failed parts, 12-11-2026 12:56:03 PM EST ===
+--- C. Fired alerts for the 11:44 AM vm-ops restart (01:00:32 PM) ---
+  alerts on rg-az104-gaps in the last day: 2
+    alert-gaps-vm-restart-control: fired 12/11/2026 16:52:58 UTC; Sev4; ActivityLog Administrative; target vm-ops; suppressed = False
+    alert-gaps-vm-restart: fired 12/11/2026 16:52:58 UTC; Sev4; ActivityLog Administrative; target vm-ops; suppressed = True

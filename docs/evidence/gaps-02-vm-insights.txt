@@ -1,0 +1,20 @@
+Excerpt from the AZ-104 gap session scripts (12-11/12-2026, rg-az104-gaps). Sections copied unchanged; subscription IDs, the synced user and other IDs masked.
+
+=== AZ-104 gap session tests, 12-11-2026 11:37:12 AM EST ===
+--- D. VM insights (law-monitoring-lab) (11:46:07 AM) ---
+  section failed: az monitor log-analytics query failed: ERROR: (BadArgumentError) The request had some invalid properties | Code: BadArgumentError
+
+=== AZ-104 gap session tests, rerun of failed parts, 12-11-2026 12:56:03 PM EST ===
+--- D. VM insights (law-monitoring-lab), one small query at a time (01:00:33 PM) ---
+  InsightsMetrics rows from vm-ops, last 3 h: 5 row(s)
+    Namespace=Memory; Records=142
+    Namespace=LogicalDisk; Records=5442
+    Namespace=Computer; Records=142
+    Namespace=Processor; Records=140
+    Namespace=Network; Records=276
+  InsightsMetrics time range: 1 row(s)
+    Newest=12/11/2026 17:58:30; Oldest=12/11/2026 15:36:30
+  vm-ops CPU, last hour: 1 row(s)
+    AvgCpu=1.7; MaxCpu=5.9; Samples=58
+  Heartbeat from vm-ops: 1 row(s)
+    Beats=144; Category=Azure Monitor Agent; Newest=12/11/2026 18:00:35; Version=1.46.0
